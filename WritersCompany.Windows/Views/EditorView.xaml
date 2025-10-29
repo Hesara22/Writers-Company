@@ -1,0 +1,115 @@
+<UserControl x:Class="WritersCompany.Windows.Views.EditorView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:WritersCompany.Windows.Views"
+             xmlns:wv2="clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf"
+             xmlns:converters="clr-namespace:WritersCompany.Windows.Converters">
+    
+    <UserControl.Resources>
+        <!-- Converters -->
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
+        
+        <!-- Styles for editor -->
+        <Style x:Key="EditorToolbarButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="4"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#E5E5E5"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </UserControl.Resources>
+
+    <Grid>
+        <!-- Loading View -->
+        <Grid Visibility="{Binding IsLoading, Converter={StaticResource BooleanToVisibilityConverter}}">
+            <TextBlock Text="Loading file..." 
+                       HorizontalAlignment="Center" 
+                       VerticalAlignment="Center" 
+                       FontSize="16" 
+                       Foreground="Gray"/>
+        </Grid>
+
+        <!-- Text Editor -->
+        <Grid Visibility="{Binding IsTextEditorVisible, Converter={StaticResource BooleanToVisibilityConverter}}">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/> <!-- Toolbar -->
+                <RowDefinition Height="Auto"/> <!-- Divider -->
+                <RowDefinition Height="*"/>    <!-- Editor -->
+            </Grid.RowDefinitions>
+
+            <!-- Text Editor Toolbar -->
+            <local:TextEditorToolbar Grid.Row="0" 
+                                    DataContext="{Binding TextEditorViewModel}"/>
+
+            <!-- Divider -->
+            <Border Grid.Row="1" Height="1" Background="#E0E0E0"/>
+
+            <!-- Text Editor Area -->
+            <Grid Grid.Row="2">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" MinWidth="60"/> <!-- Line Numbers -->
+                    <ColumnDefinition Width="Auto"/> <!-- Divider -->
+                    <ColumnDefinition Width="*"/>    <!-- Editor -->
+                </Grid.ColumnDefinitions>
+
+                <!-- Line Numbers -->
+                <ScrollViewer Grid.Column="0" 
+                             VerticalScrollBarVisibility="Hidden" 
+                             HorizontalScrollBarVisibility="Disabled"
+                             Visibility="{Binding TextEditorViewModel.ShowLineNumbers, Converter={StaticResource BooleanToVisibilityConverter}}">
+                    <TextBlock Text="{Binding TextEditorViewModel.LineNumbers}" 
+                               FontFamily="Consolas" 
+                               FontSize="{Binding TextEditorViewModel.FontSize}" 
+                               Foreground="Gray" 
+                               Padding="8,0,8,0"/>
+                </ScrollViewer>
+
+                <!-- Line Numbers Divider -->
+                <Border Grid.Column="1" 
+                        Width="1" 
+                        Background="#E0E0E0"
+                        Visibility="{Binding TextEditorViewModel.ShowLineNumbers, Converter={StaticResource BooleanToVisibilityConverter}}"/>
+
+                <!-- Text Editor -->
+                <TextBox Grid.Column="2" 
+                         Text="{Binding TextEditorViewModel.Content, UpdateSourceTrigger=PropertyChanged}" 
+                         FontFamily="Consolas" 
+                         FontSize="{Binding TextEditorViewModel.FontSize}" 
+                         AcceptsReturn="True" 
+                         AcceptsTab="True" 
+                         TextWrapping="NoWrap" 
+                         HorizontalScrollBarVisibility="Auto" 
+                         VerticalScrollBarVisibility="Auto" 
+                         Padding="8"/>
+            </Grid>
+        </Grid>
+
+        <!-- Markdown Editor -->
+        <Grid Visibility="{Binding IsMarkdownEditorVisible, Converter={StaticResource BooleanToVisibilityConverter}}">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/> <!-- Toolbar -->
+                <RowDefinition Height="Auto"/> <!-- Divider -->
+                <RowDefinition Height="*"/>    <!-- Editor -->
+            </Grid.RowDefinitions>
+
+            <!-- Markdown Editor Toolbar -->
+            <local:MarkdownEditorToolbar Grid.Row="0" 
+                                        DataContext="{Binding MarkdownEditorViewModel}"/>
+
+            <!-- Divider -->
+            <Border Grid.Row="1" Height="1" Background="#E0E0E0"/>
+
+            <!-- WYSIWYG Editor -->
+            <wv2:WebView2 Grid.Row="2" 
+                          Name="WysiwygWebView" 
+                          Source="{Binding EditorUrl}"/>
+        </Grid>
+
+        <!-- Welcome View -->
+        <local:WelcomeView Visibility="{Binding IsWelcomeVisible, Converter={StaticResource BooleanToVisibilityConverter}}"/>
+    </Grid>
+</UserControl>

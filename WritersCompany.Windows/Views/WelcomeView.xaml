@@ -1,0 +1,62 @@
+<UserControl x:Class="WritersCompany.Windows.Views.WelcomeView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    
+    <Grid Background="White">
+        <!-- Background Image -->
+        <Image Source="pack://application:,,,/Resources/writers&amp;company.png" 
+               Opacity="0.1" 
+               Stretch="Uniform" 
+               MaxWidth="300" 
+               MaxHeight="300" 
+               HorizontalAlignment="Left" 
+               VerticalAlignment="Center" 
+               Margin="-50,0,0,0"/>
+
+        <!-- Welcome Content -->
+        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+            <!-- Company Logo -->
+            <Image Source="pack://application:,,,/Resources/writers&amp;company.png" 
+                   Width="80" 
+                   Height="80" 
+                   Stretch="Uniform" 
+                   Margin="0,0,0,24"/>
+
+            <!-- Welcome Text -->
+            <StackPanel Margin="0,0,0,24">
+                <TextBlock Text="Welcome to Writers &amp; Company" 
+                           FontSize="24" 
+                           FontWeight="SemiBold" 
+                           HorizontalAlignment="Center" 
+                           Margin="0,0,0,8"/>
+                
+                <TextBlock Text="Select a file from the browser to start editing" 
+                           FontSize="16" 
+                           Foreground="Gray" 
+                           HorizontalAlignment="Center" 
+                           TextWrapping="Wrap"/>
+            </StackPanel>
+
+            <!-- File Type Indicators -->
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <!-- Markdown -->
+                <StackPanel Margin="0,0,16,0">
+                    <TextBlock Text="📝" FontSize="24" HorizontalAlignment="Center" Margin="0,0,0,4"/>
+                    <TextBlock Text="Markdown" FontSize="12" Foreground="Gray" HorizontalAlignment="Center"/>
+                </StackPanel>
+
+                <!-- Text -->
+                <StackPanel Margin="0,0,16,0">
+                    <TextBlock Text="📄" FontSize="24" HorizontalAlignment="Center" Margin="0,0,0,4"/>
+                    <TextBlock Text="Text" FontSize="12" Foreground="Gray" HorizontalAlignment="Center"/>
+                </StackPanel>
+
+                <!-- Code -->
+                <StackPanel>
+                    <TextBlock Text="💻" FontSize="24" HorizontalAlignment="Center" Margin="0,0,0,4"/>
+                    <TextBlock Text="Code" FontSize="12" Foreground="Gray" HorizontalAlignment="Center"/>
+                </StackPanel>
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</UserControl>

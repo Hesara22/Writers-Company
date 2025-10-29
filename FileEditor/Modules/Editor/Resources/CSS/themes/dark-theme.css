@@ -1,0 +1,127 @@
+/**
+ * Writers & Company - Dark Theme
+ * Dark color scheme for the editor
+ */
+
+:root {
+    /* Dark Theme Colors */
+    --dark-bg-primary: #1a1a1a;
+    --dark-bg-secondary: #2d2d2d;
+    --dark-bg-tertiary: #404040;
+    
+    --dark-text-primary: #ffffff;
+    --dark-text-secondary: #b3b3b3;
+    --dark-text-muted: #808080;
+    
+    --dark-border-light: #404040;
+    --dark-border-medium: #595959;
+    --dark-border-dark: #737373;
+    
+    --dark-accent-blue: #4dabf7;
+    --dark-accent-green: #51cf66;
+    --dark-accent-red: #ff6b6b;
+    --dark-accent-yellow: #ffd43b;
+    
+    --dark-shadow-sm: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.3);
+    --dark-shadow-md: 0 0.5rem 1rem rgba(0, 0, 0, 0.4);
+    --dark-shadow-lg: 0 1rem 3rem rgba(0, 0, 0, 0.5);
+}
+
+/* Apply dark theme to editor */
+body.dark-theme {
+    background-color: var(--dark-bg-primary);
+    color: var(--dark-text-primary);
+}
+
+.dark-theme .editor-container {
+    background-color: var(--dark-bg-primary);
+    border: 1px solid var(--dark-border-light);
+}
+
+.dark-theme .toastui-editor .te-toolbar-section {
+    background: var(--dark-bg-secondary) !important;
+    border-bottom: 1px solid var(--dark-border-light) !important;
+}
+
+.dark-theme .toastui-editor .te-ww-container .te-editor {
+    background-color: var(--dark-bg-primary) !important;
+    color: var(--dark-text-primary) !important;
+}
+
+.dark-theme .toastui-editor .te-toolbar-section button {
+    background: linear-gradient(180deg, var(--dark-bg-secondary) 0%, var(--dark-bg-tertiary) 100%) !important;
+    border: 1px solid var(--dark-border-medium) !important;
+    color: var(--dark-text-primary) !important;
+}
+
+.dark-theme .toastui-editor .te-toolbar-section button:hover {
+    background: linear-gradient(180deg, var(--dark-bg-tertiary) 0%, var(--dark-border-light) 100%) !important;
+    border-color: var(--dark-border-dark) !important;
+    box-shadow: var(--dark-shadow-sm) !important;
+}
+
+.dark-theme .toastui-editor .te-toolbar-section button:active {
+    background: linear-gradient(180deg, var(--dark-border-light) 0%, var(--dark-border-medium) 100%) !important;
+    border-color: var(--dark-border-dark) !important;
+}
+
+/* Content styling for dark theme */
+.dark-theme .toastui-editor .te-ww-container .te-editor h1,
+.dark-theme .toastui-editor .te-ww-container .te-editor h2,
+.dark-theme .toastui-editor .te-ww-container .te-editor h3,
+.dark-theme .toastui-editor .te-ww-container .te-editor h4,
+.dark-theme .toastui-editor .te-ww-container .te-editor h5,
+.dark-theme .toastui-editor .te-ww-container .te-editor h6 {
+    color: var(--dark-text-primary) !important;
+}
+
+.dark-theme .toastui-editor .te-ww-container .te-editor p {
+    color: var(--dark-text-primary) !important;
+}
+
+.dark-theme .toastui-editor .te-ww-container .te-editor blockquote {
+    border-left-color: var(--dark-accent-blue) !important;
+    color: var(--dark-text-secondary) !important;
+}
+
+.dark-theme .toastui-editor .te-ww-container .te-editor code {
+    background-color: var(--dark-bg-secondary) !important;
+    color: var(--dark-text-primary) !important;
+}
+
+.dark-theme .toastui-editor .te-ww-container .te-editor a {
+    color: var(--dark-accent-blue) !important;
+}
+
+.dark-theme .toastui-editor .te-ww-container .te-editor table th {
+    background-color: var(--dark-bg-secondary) !important;
+    color: var(--dark-text-primary) !important;
+}
+
+.dark-theme .toastui-editor .te-ww-container .te-editor table td,
+.dark-theme .toastui-editor .te-ww-container .te-editor table th {
+    border-color: var(--dark-border-light) !important;
+    color: var(--dark-text-primary) !important;
+}
+
+.dark-theme .toastui-editor .te-ww-container .te-editor li {
+    color: var(--dark-text-primary) !important;
+}
+
+/* Scrollbar styling for dark theme */
+.dark-theme .toastui-editor .te-ww-container::-webkit-scrollbar {
+    width: 8px;
+}
+
+.dark-theme .toastui-editor .te-ww-container::-webkit-scrollbar-track {
+    background: var(--dark-bg-secondary);
+}
+
+.dark-theme .toastui-editor .te-ww-container::-webkit-scrollbar-thumb {
+    background: var(--dark-border-medium);
+    border-radius: 4px;
+}
+
+.dark-theme .toastui-editor .te-ww-container::-webkit-scrollbar-thumb:hover {
+    background: var(--dark-border-dark);
+}

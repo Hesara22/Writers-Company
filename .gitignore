@@ -1,0 +1,29 @@
+# Build outputs
+bin/
+obj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Visual Studio cache/options
+.vs/
+
+# macOS
+.DS_Store
+__MACOSX/
+
+# Xcode
+xcuserdata/
+*.xcworkspace/xcuserdata/
+
+# Node modules and cache
+node_modules/
+.npm-cache/
+**/npm-debug.log*
+**/.npm-cache/
+
+# Temporary files
+*.tmp
+*_wpftmp.*
+

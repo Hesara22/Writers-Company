@@ -1,0 +1,93 @@
+<UserControl x:Class="WritersCompany.Windows.Views.TextEditorToolbar"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    
+    <UserControl.Resources>
+        <Style x:Key="ToolbarButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="4"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#E5E5E5"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </UserControl.Resources>
+
+    <Grid Background="#F5F5F5" Height="40">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="Auto"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- File Info -->
+        <StackPanel Grid.Column="0" Orientation="Horizontal" Margin="16,0">
+            <TextBlock Text="📄" FontSize="14" VerticalAlignment="Center" Margin="0,0,8,0"/>
+            <TextBlock Text="{Binding FileName}" 
+                       FontSize="13" 
+                       FontWeight="Medium" 
+                       VerticalAlignment="Center"/>
+        </StackPanel>
+
+        <!-- Editor Controls -->
+        <StackPanel Grid.Column="2" Orientation="Horizontal" Margin="0,0,16,0">
+            <!-- Word Count -->
+            <TextBlock Text="{Binding WordCount, StringFormat={}{0} words}" 
+                       FontSize="12" 
+                       FontWeight="Medium"
+                       Foreground="#666666"
+                       VerticalAlignment="Center" 
+                       Margin="0,0,16,0"/>
+            
+            <!-- Line Numbers Toggle -->
+            <Button Style="{StaticResource ToolbarButtonStyle}"
+                    Click="ToggleLineNumbers_Click"
+                    ToolTip="Toggle line numbers">
+                <TextBlock Text="🔢" FontSize="14"/>
+            </Button>
+
+            <Separator Margin="8,0"/>
+
+            <!-- Font Size Controls -->
+            <StackPanel Orientation="Horizontal">
+                <Button Style="{StaticResource ToolbarButtonStyle}"
+                        Click="DecreaseFontSize_Click"
+                        ToolTip="Decrease font size">
+                    <TextBlock Text="−" FontSize="12"/>
+                </Button>
+                
+                <TextBlock Text="{Binding FontSize, StringFormat={}{0:F0}}" 
+                           FontSize="12" 
+                           FontFamily="Consolas" 
+                           VerticalAlignment="Center" 
+                           Margin="4,0" 
+                           MinWidth="24"/>
+                
+                <Button Style="{StaticResource ToolbarButtonStyle}"
+                        Click="IncreaseFontSize_Click"
+                        ToolTip="Increase font size">
+                    <TextBlock Text="+" FontSize="12"/>
+                </Button>
+            </StackPanel>
+
+            <Separator Margin="8,0"/>
+
+            <!-- Word Wrap Toggle -->
+            <Button Style="{StaticResource ToolbarButtonStyle}"
+                    Click="ToggleWordWrap_Click"
+                    ToolTip="Toggle word wrap">
+                <TextBlock Text="📝" FontSize="14"/>
+            </Button>
+
+            <!-- Find & Replace -->
+            <Button Style="{StaticResource ToolbarButtonStyle}"
+                    Click="FindReplace_Click"
+                    ToolTip="Find &amp; Replace">
+                <TextBlock Text="🔍" FontSize="14"/>
+            </Button>
+        </StackPanel>
+    </Grid>
+</UserControl>

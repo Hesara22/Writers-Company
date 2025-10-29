@@ -1,0 +1,100 @@
+/**
+ * Writers & Company - Light Theme
+ * Light color scheme for the editor
+ */
+
+:root {
+    /* Light Theme Colors */
+    --bg-primary: #ffffff;
+    --bg-secondary: #f8f9fa;
+    --bg-tertiary: #e9ecef;
+    
+    --text-primary: #212529;
+    --text-secondary: #6c757d;
+    --text-muted: #adb5bd;
+    
+    --border-light: #dee2e6;
+    --border-medium: #ced4da;
+    --border-dark: #adb5bd;
+    
+    --accent-blue: #0d6efd;
+    --accent-green: #198754;
+    --accent-red: #dc3545;
+    --accent-yellow: #ffc107;
+    
+    --shadow-sm: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+    --shadow-md: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+    --shadow-lg: 0 1rem 3rem rgba(0, 0, 0, 0.175);
+}
+
+/* Apply light theme to editor */
+body.light-theme {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+}
+
+.light-theme .editor-container {
+    background-color: var(--bg-primary);
+    border: 1px solid var(--border-light);
+}
+
+.light-theme .toastui-editor .te-toolbar-section {
+    background: var(--bg-secondary) !important;
+    border-bottom: 1px solid var(--border-light) !important;
+}
+
+.light-theme .toastui-editor .te-ww-container .te-editor {
+    background-color: var(--bg-primary) !important;
+    color: var(--text-primary) !important;
+}
+
+.light-theme .toastui-editor .te-toolbar-section button {
+    background: linear-gradient(180deg, var(--bg-primary) 0%, var(--bg-secondary) 100%) !important;
+    border: 1px solid var(--border-medium) !important;
+    color: var(--text-primary) !important;
+}
+
+.light-theme .toastui-editor .te-toolbar-section button:hover {
+    background: linear-gradient(180deg, var(--bg-secondary) 0%, var(--bg-tertiary) 100%) !important;
+    border-color: var(--border-dark) !important;
+    box-shadow: var(--shadow-sm) !important;
+}
+
+.light-theme .toastui-editor .te-toolbar-section button:active {
+    background: linear-gradient(180deg, var(--bg-tertiary) 0%, var(--border-light) 100%) !important;
+    border-color: var(--border-dark) !important;
+}
+
+/* Content styling for light theme */
+.light-theme .toastui-editor .te-ww-container .te-editor h1,
+.light-theme .toastui-editor .te-ww-container .te-editor h2,
+.light-theme .toastui-editor .te-ww-container .te-editor h3,
+.light-theme .toastui-editor .te-ww-container .te-editor h4,
+.light-theme .toastui-editor .te-ww-container .te-editor h5,
+.light-theme .toastui-editor .te-ww-container .te-editor h6 {
+    color: var(--text-primary) !important;
+}
+
+.light-theme .toastui-editor .te-ww-container .te-editor blockquote {
+    border-left-color: var(--accent-blue) !important;
+    color: var(--text-secondary) !important;
+}
+
+.light-theme .toastui-editor .te-ww-container .te-editor code {
+    background-color: var(--bg-secondary) !important;
+    color: var(--text-primary) !important;
+}
+
+.light-theme .toastui-editor .te-ww-container .te-editor a {
+    color: var(--accent-blue) !important;
+}
+
+.light-theme .toastui-editor .te-ww-container .te-editor table th {
+    background-color: var(--bg-secondary) !important;
+    color: var(--text-primary) !important;
+}
+
+.light-theme .toastui-editor .te-ww-container .te-editor table td,
+.light-theme .toastui-editor .te-ww-container .te-editor table th {
+    border-color: var(--border-light) !important;
+}

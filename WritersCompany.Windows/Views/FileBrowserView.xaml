@@ -1,0 +1,160 @@
+<UserControl x:Class="WritersCompany.Windows.Views.FileBrowserView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:WritersCompany.Windows.Views">
+    
+    <UserControl.Resources>
+        <!-- Styles for file browser -->
+        <Style x:Key="FileBrowserButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="4"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#E5E5E5"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+        
+        <Style x:Key="TreeViewItemStyle" TargetType="TreeViewItem">
+            <Setter Property="Padding" Value="1,0"/>
+            <Setter Property="Margin" Value="0"/>
+            <Setter Property="MinHeight" Value="20"/>
+            <Style.Triggers>
+                <Trigger Property="IsSelected" Value="True">
+                    <Setter Property="Background" Value="#E3F2FD"/>
+                </Trigger>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#F5F5F5"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/> <!-- Search Bar -->
+            <RowDefinition Height="Auto"/> <!-- Toolbar -->
+            <RowDefinition Height="Auto"/> <!-- Divider -->
+            <RowDefinition Height="*"/>    <!-- File Tree -->
+        </Grid.RowDefinitions>
+
+        <!-- Search Bar -->
+        <Grid Grid.Row="0" Background="#F8F8F8" Height="30">
+            <TextBox Name="SearchBox"
+                     Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
+                     Margin="6,4"
+                     Padding="6,3"
+                     VerticalAlignment="Center"
+                     Background="White"
+                     BorderBrush="#CCCCCC"
+                     BorderThickness="1"
+                     FontSize="11">
+                <TextBox.Style>
+                    <Style TargetType="TextBox">
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="TextBox">
+                                    <Border Background="{TemplateBinding Background}" 
+                                            BorderBrush="{TemplateBinding BorderBrush}" 
+                                            BorderThickness="{TemplateBinding BorderThickness}" 
+                                            CornerRadius="4">
+                                        <Grid>
+                                            <ScrollViewer x:Name="PART_ContentHost" 
+                                                          Margin="{TemplateBinding Padding}" 
+                                                          VerticalAlignment="Center"/>
+                                            <TextBlock Text="Search files..." 
+                                                       Foreground="Gray" 
+                                                       Margin="8,0" 
+                                                       VerticalAlignment="Center"
+                                                       IsHitTestVisible="False">
+                                                <TextBlock.Style>
+                                                    <Style TargetType="TextBlock">
+                                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding Text, RelativeSource={RelativeSource TemplatedParent}}" Value="">
+                                                                <Setter Property="Visibility" Value="Visible"/>
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </TextBlock.Style>
+                                            </TextBlock>
+                                        </Grid>
+                                    </Border>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Style>
+                </TextBox.Style>
+            </TextBox>
+        </Grid>
+
+        <!-- File Browser Toolbar -->
+        <Grid Grid.Row="1" Background="#F5F5F5" Height="32">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Current Directory Path -->
+            <ScrollViewer Grid.Column="0" 
+                         HorizontalScrollBarVisibility="Auto" 
+                         VerticalScrollBarVisibility="Disabled">
+                <TextBlock Text="{Binding CurrentDirectoryName}" 
+                           FontSize="12" 
+                           FontWeight="Medium" 
+                           Foreground="Gray" 
+                           VerticalAlignment="Center" 
+                           Margin="12,0"/>
+            </ScrollViewer>
+
+            <!-- Change Folder Button -->
+            <Button Grid.Column="1" 
+                    Style="{StaticResource FileBrowserButtonStyle}"
+                    Click="ChangeFolder_Click"
+                    ToolTip="Choose folder">
+                <TextBlock Text="📁" FontSize="14"/>
+            </Button>
+        </Grid>
+
+        <!-- Divider -->
+        <Border Grid.Row="2" Height="1" Background="#E0E0E0"/>
+
+                <!-- File Tree -->
+                <TreeView Grid.Row="3" 
+                          ItemsSource="{Binding FileTreeItems}"
+                          ItemContainerStyle="{StaticResource TreeViewItemStyle}"
+                          SelectedItemChanged="TreeView_SelectedItemChanged"
+                          ContextMenuOpening="TreeView_ContextMenuOpening">
+            
+            <TreeView.ItemTemplate>
+                <HierarchicalDataTemplate ItemsSource="{Binding Children}">
+                    <StackPanel Orientation="Horizontal" Margin="0,1">
+                        <!-- File/Folder Icon -->
+                        <TextBlock Text="{Binding Icon}" 
+                                   FontSize="12" 
+                                   Margin="0,0,3,0" 
+                                   VerticalAlignment="Center"
+                                   Width="16"/>
+                        
+                        <!-- File/Folder Name -->
+                        <TextBlock Text="{Binding Name}" 
+                                   FontSize="11" 
+                                   VerticalAlignment="Center"
+                                   TextTrimming="CharacterEllipsis"
+                                   MaxWidth="150"/>
+                        
+                        <!-- Word Count (for text files) -->
+                        <TextBlock Text="{Binding WordCountDisplay}" 
+                                   FontSize="9" 
+                                   Foreground="Gray" 
+                                   Margin="4,0,0,0" 
+                                   VerticalAlignment="Center"
+                                   Visibility="{Binding ShowWordCount, Converter={StaticResource BooleanToVisibilityConverter}}"/>
+                    </StackPanel>
+                </HierarchicalDataTemplate>
+            </TreeView.ItemTemplate>
+        </TreeView>
+    </Grid>
+</UserControl>

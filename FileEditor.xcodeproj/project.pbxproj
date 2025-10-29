@@ -1,0 +1,709 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		/* Core Module */
+		A0000001 /* FileEditorApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0000101 /* FileEditorApp.swift */; };
+		A0000002 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0000102 /* ContentView.swift */; };
+		A0000003 /* FileManagerHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0000103 /* FileManagerHelper.swift */; };
+		
+		/* FileBrowser Module */
+		A0000004 /* FileBrowserView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0000104 /* FileBrowserView.swift */; };
+		A0000005 /* FileBrowserModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0000105 /* FileBrowserModel.swift */; };
+		A0000007 /* FileActionToolbar.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0000107 /* FileActionToolbar.swift */; };
+		A0000037 /* SimpleTreeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0000138 /* SimpleTreeView.swift */; };
+		
+		/* Terminal Module */
+		A0000008 /* TerminalView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0000108 /* TerminalView.swift */; };
+		A0000009 /* TerminalModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0000109 /* TerminalModel.swift */; };
+		A0000010 /* TerminalProcess.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0000110 /* TerminalProcess.swift */; };
+		
+		/* Editor Module */
+		A0000011 /* EditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0000111 /* EditorView.swift */; };
+		A0000012 /* WelcomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0000112 /* WelcomeView.swift */; };
+		A0000013 /* LoadingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0000113 /* LoadingView.swift */; };
+		
+		/* Text Editor Sub-Module */
+		A0000014 /* TextEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0000114 /* TextEditorView.swift */; };
+		A0000015 /* TextEditorToolbar.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0000115 /* TextEditorToolbar.swift */; };
+		
+		/* Markdown Editor Sub-Module */
+		A0000016 /* MarkdownEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0000116 /* MarkdownEditorView.swift */; };
+		A0000017 /* MarkdownToolbar.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0000117 /* MarkdownToolbar.swift */; };
+		
+		/* WYSIWYG Sub-Module */
+		A0000018 /* WYSIWYGView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0000118 /* WYSIWYGView.swift */; };
+		A0000019 /* WYSIWYGCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0000119 /* WYSIWYGCoordinator.swift */; };
+		A0000020 /* HTMLGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0000120 /* HTMLGenerator.swift */; };
+		A0000021 /* JavaScriptBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0000121 /* JavaScriptBridge.swift */; };
+		A0000022 /* WYSIWYGLogger.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0000122 /* WYSIWYGLogger.swift */; };
+		
+		/* Shared Components */
+		A0000023 /* TopToolbarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0000123 /* TopToolbarView.swift */; };
+		A0000025 /* Logger.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0000125 /* Logger.swift */; };
+		A0000043 /* RenameDialogManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0000144 /* RenameDialogManager.swift */; };
+		A0000044 /* RenameDialogView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0000145 /* RenameDialogView.swift */; };
+		
+		/* Resources */
+		A0000026 /* jquery.min.js in Resources */ = {isa = PBXBuildFile; fileRef = A0000126 /* jquery.min.js */; };
+		A0000027 /* toastui-editor.js in Resources */ = {isa = PBXBuildFile; fileRef = A0000127 /* toastui-editor.js */; };
+		A0000028 /* editor-bridge.js in Resources */ = {isa = PBXBuildFile; fileRef = A0000128 /* editor-bridge.js */; };
+		A0000029 /* editor-config.js in Resources */ = {isa = PBXBuildFile; fileRef = A0000129 /* editor-config.js */; };
+		A0000030 /* toastui-editor.css in Resources */ = {isa = PBXBuildFile; fileRef = A0000130 /* toastui-editor.css */; };
+		A0000031 /* custom-editor.css in Resources */ = {isa = PBXBuildFile; fileRef = A0000131 /* custom-editor.css */; };
+		A0000032 /* light-theme.css in Resources */ = {isa = PBXBuildFile; fileRef = A0000132 /* light-theme.css */; };
+		A0000033 /* dark-theme.css in Resources */ = {isa = PBXBuildFile; fileRef = A0000133 /* dark-theme.css */; };
+		A0000034 /* writers&company.png in Resources */ = {isa = PBXBuildFile; fileRef = A0000134 /* writers&company.png */; };
+		A0000038 /* folder.svg in Resources */ = {isa = PBXBuildFile; fileRef = A0000139 /* folder.svg */; };
+		A0000039 /* folder-open.svg in Resources */ = {isa = PBXBuildFile; fileRef = A0000140 /* folder-open.svg */; };
+		A0000040 /* file-text.svg in Resources */ = {isa = PBXBuildFile; fileRef = A0000141 /* file-text.svg */; };
+		A0000041 /* file-markdown.svg in Resources */ = {isa = PBXBuildFile; fileRef = A0000142 /* file-markdown.svg */; };
+		A0000042 /* claude.svg in Resources */ = {isa = PBXBuildFile; fileRef = A0000143 /* claude.svg */; };
+		A0000046 /* user-pen.svg in Resources */ = {isa = PBXBuildFile; fileRef = A0000146 /* user-pen.svg */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		A0000000 /* FileEditor.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FileEditor.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		
+		/* Core Module */
+		A0000101 /* FileEditorApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileEditorApp.swift; sourceTree = "<group>"; };
+		A0000102 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		A0000103 /* FileManagerHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileManagerHelper.swift; sourceTree = "<group>"; };
+		
+		/* FileBrowser Module */
+		A0000104 /* FileBrowserView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileBrowserView.swift; sourceTree = "<group>"; };
+		A0000105 /* FileBrowserModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileBrowserModel.swift; sourceTree = "<group>"; };
+		A0000107 /* FileActionToolbar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileActionToolbar.swift; sourceTree = "<group>"; };
+		A0000138 /* SimpleTreeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SimpleTreeView.swift; sourceTree = "<group>"; };
+		A0000139 /* folder.svg */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = folder.svg; sourceTree = "<group>"; };
+		A0000140 /* folder-open.svg */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = "folder-open.svg"; sourceTree = "<group>"; };
+		A0000141 /* file-text.svg */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = "file-text.svg"; sourceTree = "<group>"; };
+		A0000142 /* file-markdown.svg */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = "file-markdown.svg"; sourceTree = "<group>"; };
+		A0000143 /* claude.svg */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = "claude.svg"; sourceTree = "<group>"; };
+		A0000146 /* user-pen.svg */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = "user-pen.svg"; sourceTree = "<group>"; };
+		
+		/* Terminal Module */
+		A0000108 /* TerminalView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TerminalView.swift; sourceTree = "<group>"; };
+		A0000109 /* TerminalModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TerminalModel.swift; sourceTree = "<group>"; };
+		A0000110 /* TerminalProcess.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TerminalProcess.swift; sourceTree = "<group>"; };
+		
+		/* Editor Module */
+		A0000111 /* EditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditorView.swift; sourceTree = "<group>"; };
+		A0000112 /* WelcomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WelcomeView.swift; sourceTree = "<group>"; };
+		A0000113 /* LoadingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoadingView.swift; sourceTree = "<group>"; };
+		
+		/* Text Editor Sub-Module */
+		A0000114 /* TextEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextEditorView.swift; sourceTree = "<group>"; };
+		A0000115 /* TextEditorToolbar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextEditorToolbar.swift; sourceTree = "<group>"; };
+		
+		/* Markdown Editor Sub-Module */
+		A0000116 /* MarkdownEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MarkdownEditorView.swift; sourceTree = "<group>"; };
+		A0000117 /* MarkdownToolbar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MarkdownToolbar.swift; sourceTree = "<group>"; };
+		
+		/* WYSIWYG Sub-Module */
+		A0000118 /* WYSIWYGView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WYSIWYGView.swift; sourceTree = "<group>"; };
+		A0000119 /* WYSIWYGCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WYSIWYGCoordinator.swift; sourceTree = "<group>"; };
+		A0000120 /* HTMLGenerator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HTMLGenerator.swift; sourceTree = "<group>"; };
+		A0000121 /* JavaScriptBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JavaScriptBridge.swift; sourceTree = "<group>"; };
+		A0000122 /* WYSIWYGLogger.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WYSIWYGLogger.swift; sourceTree = "<group>"; };
+		
+		/* Shared Components */
+		A0000123 /* TopToolbarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TopToolbarView.swift; sourceTree = "<group>"; };
+		A0000125 /* Logger.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Logger.swift; sourceTree = "<group>"; };
+		A0000144 /* RenameDialogManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RenameDialogManager.swift; sourceTree = "<group>"; };
+		A0000145 /* RenameDialogView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RenameDialogView.swift; sourceTree = "<group>"; };
+		
+		/* Resources */
+		A0000126 /* jquery.min.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = "jquery.min.js"; sourceTree = "<group>"; };
+		A0000127 /* toastui-editor.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = "toastui-editor.js"; sourceTree = "<group>"; };
+		A0000128 /* editor-bridge.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = "editor-bridge.js"; sourceTree = "<group>"; };
+		A0000129 /* editor-config.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = "editor-config.js"; sourceTree = "<group>"; };
+		A0000130 /* toastui-editor.css */ = {isa = PBXFileReference; lastKnownFileType = text.css; path = "toastui-editor.css"; sourceTree = "<group>"; };
+		A0000131 /* custom-editor.css */ = {isa = PBXFileReference; lastKnownFileType = text.css; path = "custom-editor.css"; sourceTree = "<group>"; };
+		A0000132 /* light-theme.css */ = {isa = PBXFileReference; lastKnownFileType = text.css; path = "light-theme.css"; sourceTree = "<group>"; };
+		A0000133 /* dark-theme.css */ = {isa = PBXFileReference; lastKnownFileType = text.css; path = "dark-theme.css"; sourceTree = "<group>"; };
+		A0000134 /* writers&company.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "writers&company.png"; sourceTree = "<group>"; };
+		
+		A0000135 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		A0000200 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		A0000300 /* */ = {
+			isa = PBXGroup;
+			children = (
+				A0000301 /* FileEditor */,
+				A0000302 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		
+		A0000301 /* FileEditor */ = {
+			isa = PBXGroup;
+			children = (
+				A0000303 /* Core */,
+				A0000304 /* Modules */,
+				A0000305 /* Shared */,
+				A0000135 /* Info.plist */,
+			);
+			path = FileEditor;
+			sourceTree = "<group>";
+		};
+		
+		A0000302 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A0000000 /* FileEditor.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		
+		A0000303 /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				A0000101 /* FileEditorApp.swift */,
+				A0000102 /* ContentView.swift */,
+				A0000306 /* Models */,
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
+		
+		A0000304 /* Modules */ = {
+			isa = PBXGroup;
+			children = (
+				A0000307 /* FileBrowser */,
+				A0000308 /* Terminal */,
+				A0000309 /* Editor */,
+			);
+			path = Modules;
+			sourceTree = "<group>";
+		};
+		
+		A0000305 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				A0000310 /* Components */,
+				A0000311 /* Utilities */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		
+		A0000306 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				A0000103 /* FileManagerHelper.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		
+		A0000307 /* FileBrowser */ = {
+			isa = PBXGroup;
+			children = (
+				A0000104 /* FileBrowserView.swift */,
+				A0000105 /* FileBrowserModel.swift */,
+				A0000312 /* Components */,
+			);
+			path = FileBrowser;
+			sourceTree = "<group>";
+		};
+		
+		A0000308 /* Terminal */ = {
+			isa = PBXGroup;
+			children = (
+				A0000108 /* TerminalView.swift */,
+				A0000109 /* TerminalModel.swift */,
+				A0000110 /* TerminalProcess.swift */,
+			);
+			path = Terminal;
+			sourceTree = "<group>";
+		};
+		
+		A0000309 /* Editor */ = {
+			isa = PBXGroup;
+			children = (
+				A0000111 /* EditorView.swift */,
+				A0000313 /* Components */,
+				A0000314 /* Resources */,
+			);
+			path = Editor;
+			sourceTree = "<group>";
+		};
+		
+		A0000310 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				A0000123 /* TopToolbarView.swift */,
+				A0000144 /* RenameDialogManager.swift */,
+				A0000145 /* RenameDialogView.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+		
+		A0000311 /* Utilities */ = {
+			isa = PBXGroup;
+			children = (
+				A0000125 /* Logger.swift */,
+			);
+			path = Utilities;
+			sourceTree = "<group>";
+		};
+		
+		A0000312 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				A0000107 /* FileActionToolbar.swift */,
+				A0000138 /* SimpleTreeView.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+		
+		A0000313 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				A0000112 /* WelcomeView.swift */,
+				A0000113 /* LoadingView.swift */,
+				A0000315 /* TextEditor */,
+				A0000316 /* MarkdownEditor */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+		
+		A0000314 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				A0000317 /* JavaScript */,
+				A0000318 /* CSS */,
+				A0000319 /* Assets */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		
+		A0000315 /* TextEditor */ = {
+			isa = PBXGroup;
+			children = (
+				A0000114 /* TextEditorView.swift */,
+				A0000115 /* TextEditorToolbar.swift */,
+			);
+			path = TextEditor;
+			sourceTree = "<group>";
+		};
+		
+		A0000316 /* MarkdownEditor */ = {
+			isa = PBXGroup;
+			children = (
+				A0000116 /* MarkdownEditorView.swift */,
+				A0000117 /* MarkdownToolbar.swift */,
+				A0000320 /* WYSIWYG */,
+			);
+			path = MarkdownEditor;
+			sourceTree = "<group>";
+		};
+		
+		A0000317 /* JavaScript */ = {
+			isa = PBXGroup;
+			children = (
+				A0000126 /* jquery.min.js */,
+				A0000127 /* toastui-editor.js */,
+				A0000128 /* editor-bridge.js */,
+				A0000129 /* editor-config.js */,
+			);
+			path = JavaScript;
+			sourceTree = "<group>";
+		};
+		
+		A0000318 /* CSS */ = {
+			isa = PBXGroup;
+			children = (
+				A0000130 /* toastui-editor.css */,
+				A0000131 /* custom-editor.css */,
+				A0000321 /* themes */,
+			);
+			path = CSS;
+			sourceTree = "<group>";
+		};
+		
+		A0000319 /* Assets */ = {
+			isa = PBXGroup;
+			children = (
+				A0000134 /* writers&company.png */,
+				A0000139 /* folder.svg */,
+				A0000140 /* folder-open.svg */,
+				A0000141 /* file-text.svg */,
+				A0000142 /* file-markdown.svg */,
+				A0000143 /* claude.svg */,
+				A0000146 /* user-pen.svg */,
+			);
+			path = Assets;
+			sourceTree = "<group>";
+		};
+		
+		A0000320 /* WYSIWYG */ = {
+			isa = PBXGroup;
+			children = (
+				A0000118 /* WYSIWYGView.swift */,
+				A0000119 /* WYSIWYGCoordinator.swift */,
+				A0000322 /* WebContent */,
+			);
+			path = WYSIWYG;
+			sourceTree = "<group>";
+		};
+		
+		A0000321 /* themes */ = {
+			isa = PBXGroup;
+			children = (
+				A0000132 /* light-theme.css */,
+				A0000133 /* dark-theme.css */,
+			);
+			path = themes;
+			sourceTree = "<group>";
+		};
+		
+		A0000322 /* WebContent */ = {
+			isa = PBXGroup;
+			children = (
+				A0000120 /* HTMLGenerator.swift */,
+				A0000121 /* JavaScriptBridge.swift */,
+				A0000122 /* WYSIWYGLogger.swift */,
+			);
+			path = WebContent;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A0000400 /* FileEditor */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A0000401 /* Build configuration list for PBXNativeTarget "FileEditor" */;
+			buildPhases = (
+				A0000402 /* Sources */,
+				A0000200 /* Frameworks */,
+				A0000403 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = FileEditor;
+			packageProductDependencies = (
+			);
+			productName = FileEditor;
+			productReference = A0000000 /* FileEditor.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A0000500 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1500;
+				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+					A0000400 = {
+						CreatedOnToolsVersion = 15.0;
+					};
+				};
+			};
+			buildConfigurationList = A0000501 /* Build configuration list for PBXProject "FileEditor" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = A0000300 /* */;
+			productRefGroup = A0000302 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A0000400 /* FileEditor */,
+			);
+			packageReferences = (
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		A0000403 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A0000026 /* jquery.min.js in Resources */,
+				A0000027 /* toastui-editor.js in Resources */,
+				A0000028 /* editor-bridge.js in Resources */,
+				A0000029 /* editor-config.js in Resources */,
+				A0000030 /* toastui-editor.css in Resources */,
+				A0000031 /* custom-editor.css in Resources */,
+				A0000032 /* light-theme.css in Resources */,
+				A0000033 /* dark-theme.css in Resources */,
+				A0000034 /* writers&company.png in Resources */,
+				A0000038 /* folder.svg in Resources */,
+				A0000039 /* folder-open.svg in Resources */,
+				A0000040 /* file-text.svg in Resources */,
+				A0000041 /* file-markdown.svg in Resources */,
+				A0000042 /* claude.svg in Resources */,
+				A0000046 /* user-pen.svg in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A0000402 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A0000001 /* FileEditorApp.swift in Sources */,
+				A0000002 /* ContentView.swift in Sources */,
+				A0000003 /* FileManagerHelper.swift in Sources */,
+				A0000004 /* FileBrowserView.swift in Sources */,
+				A0000005 /* FileBrowserModel.swift in Sources */,
+				A0000007 /* FileActionToolbar.swift in Sources */,
+				A0000037 /* SimpleTreeView.swift in Sources */,
+				A0000008 /* TerminalView.swift in Sources */,
+				A0000009 /* TerminalModel.swift in Sources */,
+				A0000010 /* TerminalProcess.swift in Sources */,
+				A0000011 /* EditorView.swift in Sources */,
+				A0000012 /* WelcomeView.swift in Sources */,
+				A0000013 /* LoadingView.swift in Sources */,
+				A0000014 /* TextEditorView.swift in Sources */,
+				A0000015 /* TextEditorToolbar.swift in Sources */,
+				A0000016 /* MarkdownEditorView.swift in Sources */,
+				A0000017 /* MarkdownToolbar.swift in Sources */,
+				A0000018 /* WYSIWYGView.swift in Sources */,
+				A0000019 /* WYSIWYGCoordinator.swift in Sources */,
+				A0000020 /* HTMLGenerator.swift in Sources */,
+				A0000021 /* JavaScriptBridge.swift in Sources */,
+				A0000022 /* WYSIWYGLogger.swift in Sources */,
+				A0000023 /* TopToolbarView.swift in Sources */,
+				A0000025 /* Logger.swift in Sources */,
+				A0000043 /* RenameDialogManager.swift in Sources */,
+				A0000044 /* RenameDialogView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		A0000600 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		A0000601 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+		A0000602 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = "";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = FileEditor/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Writers & Company";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.writerscompany.editor;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		A0000603 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = "";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = FileEditor/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Writers & Company";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.writerscompany.editor;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		A0000401 /* Build configuration list for PBXNativeTarget "FileEditor" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A0000602 /* Debug */,
+				A0000603 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A0000501 /* Build configuration list for PBXProject "FileEditor" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A0000600 /* Debug */,
+				A0000601 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+	};
+	rootObject = A0000500 /* Project object */;
+}
