@@ -25,6 +25,7 @@ namespace WritersCompany.Windows.Views
 
         private void ChangeFolder_Click(object sender, RoutedEventArgs e)
         {
+            
             var dialog = new InputDialog("Change Folder", "Enter folder path:", _viewModel.CurrentDirectory);
             if (dialog.ShowDialog() == true)
             {
@@ -44,6 +45,9 @@ namespace WritersCompany.Windows.Views
         {
             if (e.NewValue is FileTreeItem item)
             {
+                // Update SelectedItem in ViewModel for highlighting
+                _viewModel.SelectedItem = item;
+                
                 if (item.IsDirectory)
                 {
                     // For directories, load children if not already loaded and expand
@@ -65,6 +69,11 @@ namespace WritersCompany.Windows.Views
                     _viewModel.SelectedFile = item.FullPath;
                 }
             }
+        }
+
+        private void ToggleCollapse_Click(object sender, RoutedEventArgs e)
+        {
+            _viewModel.IsCollapsed = !_viewModel.IsCollapsed;
         }
 
 

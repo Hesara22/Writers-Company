@@ -1,0 +1,7 @@
+This is a test text file for the file browser.
+
+The file browser should now show this file in the left sidebar.
+
+It will display the word count next to the filename.
+
+Click the folder icon at the top to change directories if needed.

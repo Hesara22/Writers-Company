@@ -1,3 +1,4 @@
+using System;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 
@@ -12,6 +13,8 @@ namespace WritersCompany.Windows.Models
         private int _wordCount;
         private bool _showWordCount;
         private string _wordCountDisplay;
+        private bool _isSelected;
+        private DateTime _lastModified;
 
         public string Name
         {
@@ -99,6 +102,32 @@ namespace WritersCompany.Windows.Models
                 if (_wordCountDisplay != value)
                 {
                     _wordCountDisplay = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+
+        public bool IsSelected
+        {
+            get => _isSelected;
+            set
+            {
+                if (_isSelected != value)
+                {
+                    _isSelected = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+
+        public DateTime LastModified
+        {
+            get => _lastModified;
+            set
+            {
+                if (_lastModified != value)
+                {
+                    _lastModified = value;
                     OnPropertyChanged();
                 }
             }

@@ -17,12 +17,51 @@ namespace WritersCompany.Windows.ViewModels
         private string _searchText;
         private ObservableCollection<FileTreeItem> _fileTreeItems;
         private bool _isLoading;
+        private bool _isCollapsed;
+        private FileSystemWatcher _fileWatcher;
+        private FileTreeItem _selectedItem;
 
         public FileBrowserViewModel()
         {
-            _currentDirectory = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+            _currentDirectory = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
             _fileTreeItems = new ObservableCollection<FileTreeItem>();
+            _isCollapsed = false;
+            InitializeFileWatcher();
             LoadFiles();
+        }
+
+        private void InitializeFileWatcher()
+        {
+            if (_fileWatcher != null)
+            {
+                _fileWatcher.EnableRaisingEvents = false;
+                _fileWatcher.Dispose();
+            }
+
+            if (!string.IsNullOrEmpty(_currentDirectory) && Directory.Exists(_currentDirectory))
+            {
+                _fileWatcher = new FileSystemWatcher(_currentDirectory);
+                _fileWatcher.NotifyFilter = NotifyFilters.FileName | NotifyFilters.DirectoryName | 
+                                           NotifyFilters.LastWrite | NotifyFilters.CreationTime;
+                _fileWatcher.Filter = "*.*";
+                _fileWatcher.IncludeSubdirectories = true;
+                
+                _fileWatcher.Created += OnFileSystemChanged;
+                _fileWatcher.Deleted += OnFileSystemChanged;
+                _fileWatcher.Renamed += OnFileSystemChanged;
+                _fileWatcher.Changed += OnFileSystemChanged;
+                
+                _fileWatcher.EnableRaisingEvents = true;
+            }
+        }
+
+        private void OnFileSystemChanged(object sender, FileSystemEventArgs e)
+        {
+            // Debounce the refresh to avoid too many updates
+            Task.Delay(500).ContinueWith(_ => 
+            {
+                App.Current.Dispatcher.Invoke(() => LoadFiles());
+            });
         }
 
         public string CurrentDirectory
@@ -36,6 +75,7 @@ namespace WritersCompany.Windows.ViewModels
                     OnPropertyChanged();
                     OnPropertyChanged(nameof(CurrentDirectoryName));
                     DirectoryChanged?.Invoke(value);
+                    InitializeFileWatcher();
                     LoadFiles();
                 }
             }
@@ -86,6 +126,45 @@ namespace WritersCompany.Windows.ViewModels
             }
         }
 
+        public bool IsCollapsed
+        {
+            get => _isCollapsed;
+            set
+            {
+                if (_isCollapsed != value)
+                {
+                    _isCollapsed = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+
+        public FileTreeItem SelectedItem
+        {
+            get => _selectedItem;
+            set
+            {
+                if (_selectedItem != value)
+                {
+                    // Deselect previous item
+                    if (_selectedItem != null)
+                    {
+                        _selectedItem.IsSelected = false;
+                    }
+                    
+                    _selectedItem = value;
+                    
+                    // Select new item
+                    if (_selectedItem != null)
+                    {
+                        _selectedItem.IsSelected = true;
+                    }
+                    
+                    OnPropertyChanged();
+                }
+            }
+        }
+
         public event Action<string> FileSelected;
         public event Action<string> DirectoryChanged;
 
@@ -125,9 +204,11 @@ namespace WritersCompany.Windows.ViewModels
                     if (Directory.Exists(_currentDirectory))
                     {
                         var directoryInfo = new DirectoryInfo(_currentDirectory);
+                        
+                        // Only get .txt and .md files
                         var files = directoryInfo.GetFiles()
-                            .Where(f => IsTextFile(f.FullName))
-                            .OrderBy(f => f.Name)
+                            .Where(f => IsTextOrMarkdownFile(f.FullName))
+                            .OrderByDescending(f => f.LastWriteTime) // Sort by last modified, latest first
                             .ToList();
                         
                         var directories = directoryInfo.GetDirectories()
@@ -142,14 +223,25 @@ namespace WritersCompany.Windows.ViewModels
                                 Name = dir.Name,
                                 FullPath = dir.FullName,
                                 IsDirectory = true,
-                                Icon = "📁"
+                                Icon = "📂", // Folder open icon
+                                LastModified = dir.LastWriteTime
                             };
                             
-                            // Don't load children here - let TreeView handle expansion
                             items.Add(dirItem);
                         }
 
-                        // Add files
+                        // Add files to UI first without word count
+                        App.Current.Dispatcher.Invoke(() =>
+                        {
+                            _fileTreeItems.Clear();
+                            foreach (var dirItem in items)
+                            {
+                                _fileTreeItems.Add(dirItem);
+                            }
+                        });
+
+                        // Add files with placeholders first
+                        var fileItems = new List<FileTreeItem>();
                         foreach (var file in files)
                         {
                             var item = new FileTreeItem
@@ -157,31 +249,48 @@ namespace WritersCompany.Windows.ViewModels
                                 Name = file.Name,
                                 FullPath = file.FullName,
                                 IsDirectory = false,
-                                Icon = GetFileIcon(file.FullName)
+                                Icon = GetFileIcon(file.FullName),
+                                LastModified = file.LastWriteTime,
+                                WordCountDisplay = "...", // Placeholder
+                                ShowWordCount = true
                             };
 
-                            // Calculate word count for text files
-                            if (IsTextFile(file.FullName))
-                            {
-                                item.WordCount = CountWords(file.FullName);
-                                item.ShowWordCount = true;
-                                item.WordCountDisplay = $"({item.WordCount} words)";
-                            }
+                            fileItems.Add(item);
+                        }
 
-                            items.Add(item);
+                        // Add file items to UI
+                        App.Current.Dispatcher.Invoke(() =>
+                        {
+                            foreach (var item in fileItems)
+                            {
+                                _fileTreeItems.Add(item);
+                            }
+                            IsLoading = false;
+                        });
+
+                        // Calculate word counts on separate threads
+                        foreach (var item in fileItems)
+                        {
+                            Task.Run(() =>
+                            {
+                                var wordCount = CountWords(item.FullPath);
+                                App.Current.Dispatcher.Invoke(() =>
+                                {
+                                    item.WordCount = wordCount;
+                                    item.WordCountDisplay = $"({wordCount} words)";
+                                });
+                            });
                         }
                     }
-
-                    // Update UI on main thread
-                    App.Current.Dispatcher.Invoke(() =>
+                    else
                     {
-                        _fileTreeItems.Clear();
-                        foreach (var item in items)
+                        // Update UI on main thread
+                        App.Current.Dispatcher.Invoke(() =>
                         {
-                            _fileTreeItems.Add(item);
-                        }
-                        IsLoading = false;
-                    });
+                            _fileTreeItems.Clear();
+                            IsLoading = false;
+                        });
+                    }
                 });
             }
             catch (Exception ex)
@@ -211,10 +320,10 @@ namespace WritersCompany.Windows.ViewModels
                     .OrderBy(d => d.Name)
                     .ToList();
                 
-                // Get text files
+                // Get only .txt and .md files
                 var files = directoryInfo.GetFiles()
-                    .Where(f => IsTextFile(f.FullName))
-                    .OrderBy(f => f.Name)
+                    .Where(f => IsTextOrMarkdownFile(f.FullName))
+                    .OrderByDescending(f => f.LastWriteTime) // Latest first
                     .ToList();
 
                 // Add subdirectories
@@ -225,14 +334,14 @@ namespace WritersCompany.Windows.ViewModels
                         Name = subDir.Name,
                         FullPath = subDir.FullName,
                         IsDirectory = true,
-                        Icon = "📁"
+                        Icon = "📂", // Folder open icon
+                        LastModified = subDir.LastWriteTime
                     };
                     
-                    // Don't load children recursively - let TreeView handle expansion
                     directoryItem.Children.Add(subDirItem);
                 }
 
-                // Add files
+                // Add files with placeholder
                 foreach (var file in files)
                 {
                     var fileItem = new FileTreeItem
@@ -240,18 +349,24 @@ namespace WritersCompany.Windows.ViewModels
                         Name = file.Name,
                         FullPath = file.FullName,
                         IsDirectory = false,
-                        Icon = GetFileIcon(file.FullName)
+                        Icon = GetFileIcon(file.FullName),
+                        LastModified = file.LastWriteTime,
+                        WordCountDisplay = "...",
+                        ShowWordCount = true
                     };
 
-                    // Calculate word count for text files
-                    if (IsTextFile(file.FullName))
-                    {
-                        fileItem.WordCount = CountWords(file.FullName);
-                        fileItem.ShowWordCount = true;
-                        fileItem.WordCountDisplay = $"({fileItem.WordCount} words)";
-                    }
-
                     directoryItem.Children.Add(fileItem);
+
+                    // Calculate word count on separate thread
+                    Task.Run(() =>
+                    {
+                        var wordCount = CountWords(fileItem.FullPath);
+                        App.Current.Dispatcher.Invoke(() =>
+                        {
+                            fileItem.WordCount = wordCount;
+                            fileItem.WordCountDisplay = $"({wordCount} words)";
+                        });
+                    });
                 }
             }
             catch (Exception ex)
@@ -325,36 +440,11 @@ namespace WritersCompany.Windows.ViewModels
             return filteredItems;
         }
 
-        private bool IsTextFile(string filePath)
+        private bool IsTextOrMarkdownFile(string filePath)
         {
-            var textExtensions = new[]
-            {
-                "txt", "text", "log", "readme",
-                "md", "markdown", "mdown", "mkd", "mdwn", "mkdn", "mdtxt", "mdtext",
-                "swift", "js", "ts", "jsx", "tsx", "css", "scss", "sass", "less",
-                "html", "htm", "xml", "xhtml", "vue", "php", "asp",
-                "py", "pyw", "rb", "rbw", "rake", "gemspec",
-                "java", "class", "kt", "kts", "scala", "groovy",
-                "c", "cpp", "cc", "cxx", "h", "hpp", "hxx", "m", "mm",
-                "cs", "vb", "fs", "fsx", "fsi", "rs", "go", "dart",
-                "r", "sql", "lua", "perl", "pl", "sh", "bash", "zsh", "fish",
-                "json", "yaml", "yml", "toml", "ini", "cfg", "conf", "config",
-                "env", "properties", "props", "plist", "gitignore", "gitconfig",
-                "editorconfig", "eslintrc", "prettierrc", "babelrc",
-                "makefile", "dockerfile", "vagrantfile", "gemfile", "podfile",
-                "csproj", "vbproj", "sln", "xcodeproj", "pbxproj",
-                "htaccess", "nginx", "apache"
-            };
-
+            // Only allow .txt and .md files as per requirements
             var extension = Path.GetExtension(filePath).ToLower().TrimStart('.');
-            var fileName = Path.GetFileName(filePath).ToLower();
-
-            return textExtensions.Contains(extension) ||
-                   fileName == "makefile" ||
-                   fileName == "dockerfile" ||
-                   fileName == "vagrantfile" ||
-                   fileName == "gemfile" ||
-                   fileName == "podfile";
+            return extension == "txt" || extension == "md" || extension == "markdown";
         }
 
         private int CountWords(string filePath)
@@ -374,28 +464,23 @@ namespace WritersCompany.Windows.ViewModels
         private string GetFileIcon(string filePath)
         {
             var extension = Path.GetExtension(filePath).ToLower();
-            var fileName = Path.GetFileName(filePath).ToLower();
-
-            if (fileName == "claude.md")
-            {
-                return "✏️"; // Special icon for claude.md
-            }
-
+            
             return extension switch
             {
-                "md" or "markdown" => "📝",
-                "txt" => "📄",
-                "swift" => "🦉",
-                "js" or "json" => "📜",
-                "css" => "🎨",
-                "html" or "htm" => "🌐",
-                "py" => "🐍",
-                "java" => "☕",
-                "cs" => "🔷",
-                "cpp" or "c" => "⚙️",
-                "png" or "jpg" or "jpeg" or "gif" => "🖼️",
+                ".md" or ".markdown" => "📝",
+                ".txt" => "📄",
                 _ => "📄"
             };
+        }
+
+        public void Dispose()
+        {
+            if (_fileWatcher != null)
+            {
+                _fileWatcher.EnableRaisingEvents = false;
+                _fileWatcher.Dispose();
+                _fileWatcher = null;
+            }
         }
 
         // File Operations

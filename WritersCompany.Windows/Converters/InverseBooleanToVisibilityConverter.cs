@@ -11,7 +11,13 @@ namespace WritersCompany.Windows.Converters
         {
             if (value is bool boolValue)
             {
-                return boolValue ? Visibility.Collapsed : Visibility.Visible;
+                // If parameter is "Inverted", show when false (hide when true)
+                if (parameter as string == "Inverted")
+                {
+                    return boolValue ? Visibility.Collapsed : Visibility.Visible;
+                }
+                // Default behavior (show when true, hide when false)
+                return boolValue ? Visibility.Visible : Visibility.Collapsed;
             }
             return Visibility.Visible;
         }

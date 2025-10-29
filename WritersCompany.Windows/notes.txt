@@ -1,0 +1,8 @@
+Quick notes for testing the file browser
+
+This is a plain text file that should also appear in the file browser.
+
+The file browser only shows .txt and .md files, filtering out everything else.
+
+Files are sorted by modification date with the latest at the top!
+
